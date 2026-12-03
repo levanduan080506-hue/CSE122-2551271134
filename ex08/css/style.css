@@ -1,0 +1,136 @@
+:root {
+  --xanh-chinh: #1668C1;
+  --nen-ngoai: #E9F4F8;
+  --nen-menu: #EAF6FB;
+  --nen-main: #F7FCFE;
+  --ke: #D7E7EE;
+  --chu-than: #333333;
+  --trang: #FFFFFF;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 30px 16px;
+  background-color: var(--nen-ngoai);
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--chu-than);
+}
+
+.khung-portal {
+  width: 900px;
+  max-width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+  background-color: var(--trang);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
+}
+
+header {
+  background-color: var(--trang);
+  padding: 10px 16px;
+  border-bottom: 2px solid var(--xanh-chinh);
+}
+
+h1 {
+  margin: 0;
+  color: var(--xanh-chinh);
+  font-size: 20px;
+}
+
+.bo-cuc {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+}
+
+nav {
+  background-color: var(--nen-menu);
+  border-right: 1px solid var(--ke);
+  padding: 14px 16px;
+}
+
+.nhan-menu {
+  margin: 0 0 10px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #8A9BA5;
+}
+
+nav a {
+  display: block;
+  padding: 6px 0;
+  color: var(--xanh-chinh);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+main {
+  background-color: var(--nen-main);
+  padding: 16px 18px 24px;
+}
+
+section + section {
+  margin-top: 22px;
+}
+
+section h2 {
+  margin: 0 0 12px;
+  background-color: var(--xanh-chinh);
+  color: var(--trang);
+  font-size: 13px;
+  padding: 5px 10px;
+}
+
+.bai-viet {
+  display: grid;
+  grid-template-columns: 1fr 140px;
+  gap: 14px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--ke);
+}
+
+.bai-viet img {
+  width: 140px;
+  display: block;
+}
+
+.bai-viet h3 {
+  margin: 0 0 6px;
+  color: var(--xanh-chinh);
+  font-size: 13px;
+}
+
+.bai-viet p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.ve-dau-trang {
+  display: block;
+  text-align: right;
+  font-size: 12px;
+  color: var(--xanh-chinh);
+}
+
+@media (max-width: 640px) {
+  .bo-cuc {
+    grid-template-columns: 1fr;
+  }
+  nav {
+    border-right: none;
+    border-bottom: 1px solid var(--ke);
+  }
+  .bai-viet {
+    grid-template-columns: 1fr;
+  }
+}

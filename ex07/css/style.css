@@ -1,0 +1,114 @@
+:root {
+  --do-chinh: #C8102E;
+  --hong-nhat: #FBE3E8;
+  --trang: #FFFFFF;
+  --ke-doc: #CCCCCC;
+  --nen-ngoai: #EBEBEB;
+  --chu-than: #000000;
+}
+
+body {
+  margin: 0;
+  padding: 30px 16px;
+  background-color: var(--nen-ngoai);
+  font-family: "Times New Roman", Times, serif;
+  color: var(--chu-than);
+}
+
+.khung-km {
+  width: 860px;
+  max-width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+  background-color: var(--trang);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+header {
+  background-color: var(--do-chinh);
+  color: var(--trang);
+  padding: 14px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.dai-phu {
+  background-color: var(--hong-nhat);
+  color: var(--do-chinh);
+  font-weight: 700;
+  padding: 7px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.bo-cuc {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  column-gap: 24px;
+  padding: 22px 26px 30px;
+}
+
+.ke-doc {
+  background-color: var(--ke-doc);
+}
+
+.cot-trai img {
+  float: right;
+  width: 190px;
+  max-width: 50%;
+  margin: 0 0 10px 14px;
+}
+
+.cot-trai::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+h2 {
+  color: var(--do-chinh);
+  font-size: 16px;
+  font-weight: bold;
+  margin: 0 0 8px;
+}
+
+h2::before {
+  content: "\25A1";
+  font-size: 0.75em;
+  margin-right: 6px;
+  vertical-align: 2px;
+}
+
+.cot-trai h2 + ul + h2,
+.cot-phai h2 {
+  margin-top: 0;
+}
+
+.cot-trai ul + h2 {
+  margin-top: 18px;
+}
+
+ul {
+  margin: 0 0 4px;
+  padding-left: 22px;
+}
+
+li {
+  font-size: 15px;
+  line-height: 1.55;
+  margin-bottom: 6px;
+}
+
+@media (max-width: 640px) {
+  .bo-cuc {
+    grid-template-columns: 1fr;
+    row-gap: 18px;
+  }
+  .ke-doc {
+    height: 1px;
+  }
+  .cot-trai img {
+    max-width: 40%;
+  }
+}
