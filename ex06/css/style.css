@@ -1,0 +1,137 @@
+:root {
+  --xanh-co-vit: #0f766e;
+  --trang: #FFFFFF;
+  --nen-ngoai: #E8EDF4;
+  --vien-o: #CBD5E1;
+  --chu-nhan: #334155;
+  --nut-xam: #e2e8f0;
+}
+
+body {
+  margin: 0;
+  padding: 40px 16px;
+  background-color: var(--nen-ngoai);
+  font-family: Arial, Helvetica, sans-serif;
+  color: #333333;
+}
+
+.the-form {
+  width: 660px;
+  max-width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+  background-color: var(--trang);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+header {
+  background-color: var(--xanh-co-vit);
+  color: var(--trang);
+  padding: 20px 26px;
+}
+
+header h1 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+header p {
+  margin: 0;
+  font-size: 13px;
+  opacity: 0.92;
+}
+
+form {
+  display: grid;
+  gap: 16px;
+  padding: 24px 26px 28px;
+}
+
+.dong-2-cot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.truong label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--chu-nhan);
+  margin-bottom: 6px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--vien-o);
+  border-radius: 6px;
+  padding: 9px 12px;
+  font-size: 13px;
+  font-family: inherit;
+  color: #333333;
+  background-color: var(--trang);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.hang-dong-y {
+  align-items: center;
+}
+
+.hang-dong-y input {
+  justify-self: end;
+  width: 15px;
+  height: 15px;
+}
+
+.hang-dong-y label {
+  margin: 0;
+  text-align: right;
+  font-size: 13px;
+  color: var(--chu-nhan);
+}
+
+.hang-nut {
+  display: flex;
+  gap: 12px;
+}
+
+button {
+  border: none;
+  border-radius: 6px;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button[type="submit"] {
+  background-color: var(--xanh-co-vit);
+  color: var(--trang);
+}
+
+button[type="reset"] {
+  background-color: var(--nut-xam);
+  color: var(--chu-nhan);
+}
+
+@media (max-width: 640px) {
+  .dong-2-cot {
+    grid-template-columns: 1fr;
+  }
+  .hang-dong-y input {
+    justify-self: start;
+  }
+  .hang-dong-y label {
+    text-align: left;
+  }
+}
