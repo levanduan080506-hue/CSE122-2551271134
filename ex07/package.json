@@ -1,6 +1,7 @@
 {
   "name": "ex07",
   "version": "1.0.0",
+  "description": "Trang khuyến mãi Double Rich",
   "private": true,
   "scripts": {
     "start": "npx serve ."

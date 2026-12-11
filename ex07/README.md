@@ -15,6 +15,9 @@ ex07/
 └── .gitignore
 ```
 
+## Công nghệ
+HTML5, CSS3
+
 ## Hướng dẫn chạy
 Mở trực tiếp `index.html` bằng trình duyệt. Hoặc chạy máy chủ cục bộ: `npx serve .`
 
