@@ -5,8 +5,8 @@ Trang web tĩnh giới thiệu thành phố Đà Nẵng, viết bằng HTML5 và
 
 ## Installation
 ```bash
-git clone <link-repository>
-cd <ten-repository>/ex04
+git clone https://github.com/levanduan080506-hue/CSE122-2551271134
+cd CSE122-2551271134/ex04
 ```
 
 ## Usage
@@ -25,6 +25,8 @@ ex04/
 > Thay bằng ảnh chụp màn hình thật của trang (vd: `images/screenshot.png`).
 
 ## Author/Contact
-- Họ tên: <điền tên của bạn>
-- Email: <điền email>
-- GitHub: <điền link GitHub>
+## Author/Contact
+- Họ tên: Lê Văn Duẩn
+- Email: levanduan080506@gmail.com
+- GitHub: https://github.com/levanduan080506-hue
+- Repository: https://github.com/levanduan080506-hue/CSE122-2551271134
