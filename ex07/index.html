@@ -3,132 +3,50 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Trang khuyến mãi sản phẩm</title>
-  <style>
-    body {
-      background-color: #efefef;
-      font-family: Arial, Helvetica, sans-serif;
-      margin: 0;
-      padding: 20px;
-      color: #222222;
-    }
-
-    .khung {
-      max-width: 900px;
-      margin: 0 auto;
-      background-color: #ffffff;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-      padding-bottom: 24px;
-    }
-
-    h1 {
-      text-align: center;
-      background-color: #c8102e;
-      color: #ffffff;
-      font-size: 28px;
-      margin: 0;
-      padding: 10px 16px;
-    }
-
-    h2 {
-      text-align: center;
-      background-color: #fbe3e8;
-      color: #c8102e;
-      font-weight: bold;
-      font-size: 18px;
-      margin: 0;
-      padding: 6px 16px;
-    }
-
-    .noi-dung {
-      display: flex;
-      align-items: flex-start;
-      padding: 16px 20px 0 20px;
-    }
-
-    .trai {
-      width: 48%;
-      padding-right: 16px;
-      box-sizing: border-box;
-    }
-
-    .phai {
-      width: 52%;
-      padding-left: 16px;
-      border-left: 1px solid #d9d9d9;
-      box-sizing: border-box;
-      overflow: hidden;
-    }
-
-    h3 {
-      color: #c8102e;
-      font-size: 16px;
-      margin-top: 0;
-      margin-bottom: 8px;
-    }
-
-    h3::before {
-      content: "□";
-      margin-right: 6px;
-      font-weight: normal;
-    }
-
-    .muc-cach-thuc {
-      margin-top: 210px;
-    }
-
-    .anh {
-      float: right;
-      width: 155px;
-      margin-left: 14px;
-      margin-bottom: 10px;
-      display: block;
-    }
-
-    ul {
-      padding-left: 18px;
-      margin-top: 0;
-      margin-bottom: 14px;
-    }
-
-    li {
-      font-size: 14px;
-      line-height: 1.45;
-      margin-bottom: 6px;
-    }
-  </style>
+  <title>Trang khuyến mãi sản phẩm Double Rich</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <div class="khung">
-    <h1>Công nghệ dầu gội dưỡng tóc mới</h1>
-    <h2>TỎA SÁNG CÙNG DOUBLE RICH</h2>
+    <header>
+      <h1>Công nghệ dầu gội dưỡng tóc mới</h1>
+      <h2>TỎA SÁNG CÙNG DOUBLE RICH</h2>
+    </header>
 
-    <div class="noi-dung">
+    <main class="noi-dung">
       <div class="trai">
-        <div class="muc-cach-thuc">
-          <h3>Cách thức nhận giải</h3>
+        <img class="anh" src="images/DoubleRich.jpg" alt="Dầu gội Double Rich" width="98" height="122">
+
+        <section aria-labelledby="san-pham">
+          <h3 id="san-pham">Sản phẩm khuyến mãi</h3>
+          <ul>
+            <li>Dầu gội Double Rich mới 200ml, 400ml có tem khuyến mãi.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="doi-tuong">
+          <h3 id="doi-tuong">Đối tượng tham gia</h3>
+          <ul>
+            <li>Áp dụng cho tất cả người tiêu dùng cuối cùng mua sản phẩm khuyến mãi.</li>
+            <li>Không áp dụng cho nhân viên, nhà phân phối, đại lý và các cá nhân kinh doanh sản phẩm của công ty.</li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="phai">
+        <section aria-labelledby="cach-thuc">
+          <h3 id="cach-thuc">Cách thức nhận giải</h3>
           <ul>
             <li><strong>Giải khuyến khích:</strong> đổi quà tại cửa hàng bán lẻ toàn quốc, từ 15/06/2005 đến 17h ngày 12/08/2005.</li>
             <li><strong>Giải đặc biệt, nhất, nhì:</strong> cắt mã vạch trên chai dầu gội, gửi kèm phiếu trúng thưởng về văn phòng công ty trước ngày 31/07/2005 (theo dấu bưu điện).</li>
           </ul>
-        </div>
+        </section>
       </div>
+    </main>
 
-      <div class="phai">
-        <img class="anh" src="images/DoubleRich.jpg" alt="Double Rich">
-
-        <h3>Sản phẩm khuyến mãi</h3>
-        <ul>
-          <li>Dầu gội Double Rich mới 200ml, 400ml có tem khuyến mãi.</li>
-        </ul>
-
-        <h3>Đối tượng tham gia</h3>
-        <ul>
-          <li>Áp dụng cho tất cả người tiêu dùng cuối cùng mua sản phẩm khuyến mãi.</li>
-          <li>Không áp dụng cho nhân viên, nhà phân phối, đại lý và các cá nhân kinh doanh sản phẩm của công ty.</li>
-        </ul>
-      </div>
-    </div>
+    <footer class="chan-trang">
+      <p>Chương trình khuyến mãi Double Rich</p>
+    </footer>
   </div>
 </body>
 </html>
