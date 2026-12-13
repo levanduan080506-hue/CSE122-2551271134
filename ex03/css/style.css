@@ -1,58 +1,87 @@
-.khung_ngoai {
-            background: linear-gradient(#7ec8e3, #0a5c8a);
-            padding: 20px;
-            width: 90%;
-            margin: auto;
-            max-width: 800px;
-        }
+:root {
+    --sea-light: #7ec8e3;
+    --sea-dark: #0a5c8a;
+    --heading: #0b3d5c;
+}
 
-        .khung_trong {
-            background-color: white;
-            border-radius: 10px;
-            padding: 20px;
-            margin: auto;
-            overflow: auto;
-        }
+body {
+    margin: 0;
+    padding: 20px 0;
+    min-height: 100vh;
+    background: linear-gradient(var(--sea-light), var(--sea-dark));
+    background-attachment: fixed;
+}
 
-        h1 {
-            text-align: center;
-            color: #0b3d5c;
-            font-weight: bold;
-            font-size: 25px;
-        }
+.wrapper {
+    background: linear-gradient(var(--sea-light), var(--sea-dark));
+    padding: 20px;
+    width: 90%;
+    margin: auto;
+    max-width: 800px;
+}
 
-        .gioithieu {
-            background-color: #0b3d5c;
-            color: #FFFFFF;
-            border-radius: 5px;
-            font-style: italic; /* in nghiêng */
-            padding: 6px;
-            text-align: left;
-        }
+.card {
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin: auto;
+    overflow: auto;
+}
 
-        .noidung {
-            text-align: justify; /* căn đều hai bên */
-        }
+h1 {
+    text-align: center;
+    color: var(--heading);
+    font-weight: bold;
+    font-size: 25px;
+}
 
-        .noidung p::first-letter {
-            font-size: 40px;
-            color: #0b3d5c;
-            font-weight: bold;
-            float: left;
-            margin: 0 5px;
-        }
+.intro {
+    background-color: var(--heading);
+    color: #ffffff;
+    border-radius: 6px;
+    font-style: italic; /* in nghiêng */
+    padding: 6px;
+    text-align: left;
+}
 
-        .anh {
-            float: right;
-            width: 30%;
-            margin-left: 15px;
-            max-width: 250px;
-            margin-bottom: 20px;
-            margin-top: 20px;
-        }
+.content {
+    text-align: justify; /* căn đều hai bên */
+}
 
-        .anh img {
-            width: 100%;
-            border-radius: 8px;
-        }
-        
+.content p::first-letter {
+    font-size: 3rem;
+    color: var(--heading);
+    font-weight: bold;
+    float: left;
+    margin: 0 5px;
+}
+
+.photo {
+    float: right;
+    width: 30%;
+    max-width: 250px;
+    margin: 20px 0 20px 15px;
+}
+
+.photo img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+}
+
+.photo figcaption {
+    font-size: 12px;
+    text-align: center;
+    color: var(--heading);
+    margin-top: 4px;
+}
+
+@media (max-width: 600px) {
+    .photo {
+        float: none;
+        width: 100%;
+        max-width: 100%;
+        margin: 15px 0;
+    }
+}
