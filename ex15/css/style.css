@@ -1,0 +1,125 @@
+/* ===== Bài 15: Máy tính đơn giản ===== */
+:root {
+    --vo: #111827;
+    --man-hinh: #022c22;
+    --chu-man-hinh: #4ade80;
+    --nut-so: #25313f;
+    --chu-nut: #e5e7eb;
+    --nut-phep: #0d6efd;
+    --nut-bang: #16a34a;
+    --nut-xoa: #dc2626;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 12px;
+    background: #e5e7eb;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.an-di {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* ===== Vỏ máy tính ===== */
+.may-tinh {
+    width: 380px;
+    max-width: 100%;
+    padding: 20px;
+    background: var(--vo);
+    border-radius: 16px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* ===== Màn hình ===== */
+.man-hinh {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    min-height: 100px;
+    margin-bottom: 16px;
+    padding: 14px 18px;
+    background: var(--man-hinh);
+    border-radius: 12px;
+    color: var(--chu-man-hinh);
+    font-family: "Consolas", "Courier New", monospace;
+    overflow-wrap: anywhere;
+    text-align: right;
+}
+
+.phep-tinh {
+    min-height: 1.3em;
+    font-size: 18px;
+    opacity: 0.8;
+    letter-spacing: 1px;
+}
+
+.ket-qua {
+    font-size: 40px;
+    font-weight: bold;
+}
+
+/* ===== Bàn phím lưới 4 cột ===== */
+.ban-phim {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.nut {
+    height: 52px;
+    border: none;
+    border-radius: 10px;
+    background: var(--nut-so);
+    color: var(--chu-nut);
+    font-size: 22px;
+    cursor: pointer;
+    transition: filter 0.15s, transform 0.05s;
+}
+
+.nut:hover {
+    filter: brightness(1.2);
+}
+
+.nut:active {
+    transform: scale(0.96);
+}
+
+.nut:focus-visible {
+    outline: 3px solid var(--chu-man-hinh);
+    outline-offset: 2px;
+}
+
+.nut-phep {
+    background: var(--nut-phep);
+    color: #FFFFFF;
+}
+
+.nut-xoa {
+    background: var(--nut-xoa);
+    color: #FFFFFF;
+}
+
+.nut-bang {
+    background: var(--nut-bang);
+    color: #FFFFFF;
+}
+
+/* Nút 0 chiếm 2 cột */
+.nut-rong {
+    grid-column: span 2;
+}

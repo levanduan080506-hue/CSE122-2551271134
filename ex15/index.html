@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Máy tính đơn giản viết bằng JavaScript: cộng, trừ, nhân, chia, phần trăm, ngoặc.">
+    <title>Bài 15 - Máy tính đơn giản</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="may-tinh">
+        <h1 class="an-di">Máy tính đơn giản</h1>
+
+        <!-- Màn hình: phép tính (nhỏ) và kết quả (lớn) -->
+        <output class="man-hinh" aria-live="polite">
+            <span class="phep-tinh" id="phep-tinh"></span>
+            <span class="ket-qua" id="ket-qua">0</span>
+        </output>
+
+        <!-- Bàn phím lưới 4 cột × 5 hàng -->
+        <div class="ban-phim" id="ban-phim">
+            <button type="button" class="nut nut-xoa" data-lenh="xoa">C</button>
+            <button type="button" class="nut nut-phep" data-lenh="ngoac" aria-label="Ngoặc">( )</button>
+            <button type="button" class="nut nut-phep" data-nhap="%">%</button>
+            <button type="button" class="nut nut-phep" data-nhap="÷" aria-label="Chia">÷</button>
+
+            <button type="button" class="nut" data-nhap="7">7</button>
+            <button type="button" class="nut" data-nhap="8">8</button>
+            <button type="button" class="nut" data-nhap="9">9</button>
+            <button type="button" class="nut nut-phep" data-nhap="×" aria-label="Nhân">×</button>
+
+            <button type="button" class="nut" data-nhap="4">4</button>
+            <button type="button" class="nut" data-nhap="5">5</button>
+            <button type="button" class="nut" data-nhap="6">6</button>
+            <button type="button" class="nut nut-phep" data-nhap="−" aria-label="Trừ">−</button>
+
+            <button type="button" class="nut" data-nhap="1">1</button>
+            <button type="button" class="nut" data-nhap="2">2</button>
+            <button type="button" class="nut" data-nhap="3">3</button>
+            <button type="button" class="nut nut-phep" data-nhap="+" aria-label="Cộng">+</button>
+
+            <button type="button" class="nut nut-rong" data-nhap="0">0</button>
+            <button type="button" class="nut" data-nhap="." aria-label="Dấu thập phân">.</button>
+            <button type="button" class="nut nut-bang" data-lenh="bang" aria-label="Bằng">=</button>
+        </div>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
