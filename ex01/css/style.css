@@ -1,51 +1,151 @@
-/* Bài CSS - Trang thơ "Bốn mùa" trong khung nền vàng nhạt */
-* { box-sizing: border-box; }
+/* =========================================
+   ex01 - Bốn Mùa
+   Màu sắc theo đúng đặc tả đề bài
+   ========================================= */
+
+:root {
+    --bg-page: #FFFDE7;      /* nền khung thơ (giấy) */
+    --bg-body: #FFFFFF;      /* nền ngoài khung, tách biệt với khung */
+    --frame-border: #9E9E9E;
+    --title-bg: #FFD9E6;
+    --title-color: #D40000;
+    --verse-blue: #0033CC;
+    --verse-red: #D40000;
+    --rule-color: #0033CC;
+
+    --font-serif: "Times New Roman", "Noto Serif", serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+}
 
 body {
-  margin: 0;
-  padding: 30px 20px;
-  background: #fff;
-  font-family: Cambria, "Times New Roman", "Noto Serif", serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--bg-body);
+    font-family: var(--font-serif);
+    padding: 24px;
 }
 
-.khung {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 28px 32px 36px;
-  background: #fbfbe3;
-  border: 1px solid #b9b9b0;
+main {
+    width: 100%;
+    display: flex;
+    justify-content: center;
 }
 
-.khung h1 {
-  margin: 0 0 24px;
-  padding: 14px 0;
-  text-align: center;
-  font-size: 34px;
-  text-transform: uppercase;
-  color: #b0373f;
-  background: #efd8de;
+/* Khung thơ: rộng ~640px, viền xám 1px */
+.poem {
+    width: 100%;
+    max-width: 640px;
+    background-color: var(--bg-page);
+    border: 1px solid var(--frame-border);
+    text-align: center;
+    padding: 24px 20px;
 }
 
-.tho {
-  text-align: center;
-  font-style: italic;
-  font-size: 22px;
-  line-height: 1.9;
-}
-.tho p { margin: 0; }
-
-.mua-xanh { color: #3f5fb5; }
-.mua-do   { color: #b0373f; }
-
-hr {
-  width: 62%;
-  margin: 16px auto;
-  border: 0;
-  border-top: 2px solid #6f8fd0;
+.poem h1 {
+    background-color: var(--title-bg);
+    color: var(--title-color);
+    font-family: var(--font-serif);
+    font-weight: bold;
+    font-style: normal;
+    font-size: 2.6rem;
+    letter-spacing: 2px;
+    text-align: center;
+    padding: 18px 24px;
+    /* Kéo dải hồng tràn sát viền trên/trái/phải của khung (bù padding 24px 20px của .poem) */
+    margin: -24px -20px 28px;
 }
 
-@media (max-width: 560px) {
-  .khung { padding: 16px; }
-  .khung h1 { font-size: 26px; }
-  .tho { font-size: 18px; }
+.stanza p {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.35rem;
+    line-height: 1.7;
+    text-align: center;
+    margin: 0;
+}
+
+.stanza--blue {
+    color: var(--verse-blue);
+}
+
+.stanza--red {
+    color: var(--verse-red);
+}
+
+/* Đường kẻ ngang: 55% chiều rộng khung, cùng màu xanh với khổ 1/3 */
+.poem hr {
+    width: 55%;
+    border: 0;
+    border-top: 1px solid var(--rule-color);
+    margin: 24px auto;
+}
+
+/* =========================================
+   Responsive: màn hình nhỏ
+   ========================================= */
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+        align-items: flex-start;
+    }
+
+    .poem {
+        padding: 16px 12px;
+    }
+
+    .poem h1 {
+        margin: -16px -12px 20px;   /* khớp padding khung trên màn hình nhỏ */
+    }
+
+    .poem h1 {
+        font-size: 1.8rem;
+        letter-spacing: 1px;
+        padding: 12px 16px;
+    }
+
+    .stanza p {
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    .poem hr {
+        margin: 18px auto;
+    }
+}
+
+@media (max-width: 360px) {
+    .poem h1 {
+        font-size: 1.5rem;
+    }
+
+    .stanza p {
+        font-size: 1rem;
+    }
+}
+
+/* =========================================
+   Dark mode: tự bật khi hệ điều hành/trình duyệt để chế độ tối.
+   Chế độ sáng vẫn giữ đúng màu theo đặc tả.
+   ========================================= */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-body: #121212;      /* nền trang tối */
+        --bg-page: #1E1D17;      /* khung thơ: tông giấy tối */
+        --frame-border: #5A5A5A;
+        --title-bg: #3D1F2A;     /* hồng trầm */
+        --title-color: #FF6B6B;  /* đỏ sáng cho dễ đọc */
+        --verse-blue: #8AA8FF;   /* xanh sáng */
+        --verse-red: #FF7A7A;
+        --rule-color: #8AA8FF;
+    }
 }
