@@ -1,52 +1,68 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CV - Nguyễn Văn An</title>
-  <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hồ sơ cá nhân Nguyễn Văn An - Sinh viên CNTT K67, Đại học Thủy lợi">
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Hồ sơ cá nhân Nguyễn Văn An">
+    <meta property="og:description" content="Sinh viên CNTT K67, Đại học Thủy lợi – định hướng Front-end Developer.">
+    <meta property="og:url" content="https://bonohope.github.io/cse122-2551271178/ex09/">
+    <meta property="og:image" content="https://bonohope.github.io/cse122-2551271178/ex09/screenshots/demo.png">
+    <title>Bài 09 - Hồ sơ cá nhân Nguyễn Văn An</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div class="cv">
-    <div class="side">
-      <div class="avatar">NA</div>
-      <h1>Nguyễn Văn An</h1>
-      <div class="role">Sinh viên CNTT · K67</div>
-      <ul>
-        <li>✉ an.nv@tlu.edu.vn</li>
-        <li>☎ 0987 654 321</li>
-        <li>⌂ Hà Nội</li>
-        <li>⚑ github.com/annv</li>
-      </ul>
-    </div>
+    <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
 
-    <div class="main">
-      <section>
-        <h2>Giới thiệu</h2>
-        <p>Sinh viên năm 3 ngành Công nghệ thông tin, yêu thích lập trình web và thiết kế giao diện. Đang tìm cơ hội thực tập vị trí Front-end Developer.</p>
-      </section>
+    <article class="cv-card">
+        <aside class="sidebar">
+            <div class="avatar" role="img" aria-label="Ảnh đại diện Nguyễn Văn An">NA</div>
+            <h1>Nguyễn Văn An</h1>
+            <p class="job-title">Sinh viên CNTT · K67</p>
 
-      <section>
-        <h2>Kỹ năng</h2>
-        <div class="skills">
-          <span>HTML5</span>
-          <span>CSS3</span>
-          <span>JavaScript</span>
-          <span>Bootstrap</span>
-          <span>Git</span>
-        </div>
-      </section>
+            <address class="contact">
+                <ul>
+                    <li><span aria-hidden="true">✉</span> <a href="mailto:an.nv@tlu.edu.vn">an.nv@tlu.edu.vn</a></li>
+                    <li><span aria-hidden="true">☎</span> <a href="tel:+84987654321">0987 654 321</a></li>
+                    <li><span aria-hidden="true">⌂</span> Hà Nội</li>
+                    <li><span aria-hidden="true">⚑</span> <a href="https://github.com/annv" target="_blank" rel="noopener noreferrer">github.com/annv</a></li>
+                </ul>
+            </address>
+        </aside>
 
-      <section>
-        <h2>Học vấn</h2>
-        <p>2023 – nay: Trường Đại học Thủy lợi (TLU), ngành Công nghệ thông tin.</p>
-      </section>
+        <main id="main-content" class="content" tabindex="-1">
+            <section aria-labelledby="gioi-thieu">
+                <h2 id="gioi-thieu">Giới thiệu</h2>
+                <p>Sinh viên năm 3 ngành Công nghệ thông tin, yêu thích lập trình web và thiết kế giao diện. Đang tìm cơ hội thực tập vị trí Front-end Developer.</p>
+            </section>
 
-      <section>
-        <h2>Liên kết</h2>
-        <p><a href="#">Portfolio</a> · <a href="#">Facebook</a> · <a href="#">LinkedIn</a></p>
-      </section>
-    </div>
-  </div>
+            <section aria-labelledby="ky-nang">
+                <h2 id="ky-nang">Kỹ năng</h2>
+                <ul class="skills">
+                    <li>HTML5</li>
+                    <li>CSS3</li>
+                    <li>JavaScript</li>
+                    <li>Bootstrap</li>
+                    <li>Git</li>
+                </ul>
+            </section>
+
+            <section aria-labelledby="hoc-van">
+                <h2 id="hoc-van">Học vấn</h2>
+                <p>2023 – nay: Trường Đại học Thủy lợi (TLU), ngành Công nghệ thông tin.</p>
+            </section>
+
+            <section aria-labelledby="lien-ket">
+                <h2 id="lien-ket">Liên kết</h2>
+                <p>
+                    <a href="https://github.com/annv" target="_blank" rel="noopener noreferrer">Portfolio</a> ·
+                    <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a> ·
+                    <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                </p>
+            </section>
+        </main>
+    </article>
 </body>
 </html>

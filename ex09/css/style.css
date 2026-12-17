@@ -1,77 +1,218 @@
-/* Bài CSS - CV sinh viên */
-* { box-sizing: border-box; }
+/* ===== Biến màu dùng chung ===== */
+:root {
+    --primary: #1565C0;          /* xanh chủ đạo: đầu gradient, chữ avatar */
+    --primary-dark: #0d3f7a;     /* cuối gradient sidebar */
+    --primary-text: var(--primary); /* chữ xanh: tiêu đề mục, liên kết */
+    --page-bg: #EEF1F8;
+    --card-bg: #FFFFFF;          /* nền thẻ CV */
+    --avatar-bg: #FFFFFF;        /* nền avatar tròn */
+    --text: #222222;
+    --text-light: #FFFFFF;       /* chữ trên sidebar */
+    --border: #e3ebf5;           /* gạch dưới tiêu đề mục */
+    --chip-bg: #E3EEFB;          /* nền chip kỹ năng */
+    --chip-text: #1A3A6B;
+    --shadow: rgba(0, 0, 0, 0.12);
+}
+
+* {
+    box-sizing: border-box;
+}
 
 body {
-  margin: 0;
-  padding: 24px;
-  background: #edf0f8;
-  font-family: Arial, Helvetica, sans-serif;
-  color: #222;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--page-bg);
+    color: var(--text);
+    margin: 0;
+    padding: 40px 16px;
 }
 
-.cv {
-  display: flex;
-  max-width: 1000px;
-  margin: 0 auto;
-  background: #fff;
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 8px 24px rgba(30, 60, 120, .15);
+.cv-card {
+    max-width: 860px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    box-shadow: 0 12px 30px var(--shadow);
 }
 
-/* Cột trái */
-.side {
-  width: 32%;
-  flex: none;
-  padding: 42px 30px;
-  background: linear-gradient(180deg, #2c63bb, #1c3d7a);
-  color: #fff;
+.sidebar {
+    background: linear-gradient(180deg, var(--primary), var(--primary-dark));
+    color: var(--text-light);
+    padding: 32px 24px;
+    text-align: center;
 }
+
 .avatar {
-  width: 126px;
-  height: 126px;
-  margin: 0 auto 20px;
-  border-radius: 50%;
-  background: #fff;
-  color: #2c63bb;
-  font-size: 48px;
-  font-weight: bold;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.side h1 { margin: 0; text-align: center; font-size: 24px; }
-.role { margin: 6px 0 28px; text-align: center; font-size: 15px; opacity: .9; }
-.side ul { list-style: none; margin: 0; padding: 0; }
-.side li { margin-bottom: 14px; font-size: 16px; }
-
-/* Cột phải */
-.main { flex: 1; padding: 34px 28px; }
-.main h2 {
-  margin: 0 0 12px;
-  padding-bottom: 6px;
-  font-size: 20px;
-  color: #2c63bb;
-  border-bottom: 3px solid #e3eefb;
-}
-.main section { margin-bottom: 22px; }
-.main section:last-child { margin-bottom: 0; }
-.main p { margin: 0; line-height: 1.7; font-size: 16px; }
-
-.skills { display: flex; flex-wrap: wrap; gap: 10px; }
-.skills span {
-  padding: 6px 20px;
-  border-radius: 20px;
-  background: #e3eefb;
-  color: #1c3d7a;
-  font-size: 15px;
+    width: 110px;
+    height: 110px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: var(--avatar-bg);
+    color: var(--primary);
+    font-size: 40px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.main a { color: #2c63bb; }
+.sidebar h1 {
+    margin: 0 0 6px;
+    font-size: 22px;
+}
+
+.job-title {
+    margin: 0 0 24px;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* Khối liên hệ: thẻ address mặc định in nghiêng nên đặt lại font-style */
+.contact {
+    font-style: normal;
+    text-align: left;
+    font-size: 14px;
+    line-height: 2.1;
+}
+
+.contact ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.contact a {
+    color: var(--text-light);
+    text-decoration: none;
+}
+
+.contact a:hover {
+    text-decoration: underline;
+}
+
+.content {
+    padding: 28px 36px;
+}
+
+.content h2 {
+    color: var(--primary-text);
+    font-size: 18px;
+    margin: 0 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--border);
+}
+
+.content p {
+    margin: 0 0 18px;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.skills {
+    list-style: none;
+    margin: 0 0 18px;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.skills li {
+    background: var(--chip-bg);
+    color: var(--chip-text);
+    font-size: 14px;
+    padding: 6px 16px;
+    border-radius: 999px;
+}
+
+.content a {
+    color: var(--primary-text);
+}
+
+/* Viền rõ ràng khi di chuyển bằng bàn phím (Tab) */
+.content a:focus-visible {
+    outline: 2px solid var(--primary-text);
+    outline-offset: 2px;
+}
+
+.contact a:focus-visible {
+    outline: 2px solid var(--text-light);
+    outline-offset: 2px;
+}
+
+/* ===== Skip link: chỉ hiện khi được focus bằng bàn phím ===== */
+.skip-link {
+    position: absolute;
+    left: 16px;
+    top: -60px;
+    padding: 8px 14px;
+    background: var(--primary);
+    color: var(--text-light);
+    border-radius: 6px;
+    z-index: 10;
+}
+
+.skip-link:focus {
+    top: 12px;
+}
+
+.content:focus {
+    outline: none;               /* focus từ skip link không cần viền */
+}
 
 @media (max-width: 640px) {
-  body { padding: 12px; }
-  .cv { flex-direction: column; }
-  .side { width: 100%; padding: 28px 20px; }
-  .main { padding: 24px 18px; }
+    .cv-card {
+        grid-template-columns: 1fr;
+    }
+
+    .content {
+        padding: 24px 20px;
+    }
+}
+
+/* ===== Dark mode: tự bật khi hệ điều hành/trình duyệt để chế độ tối ===== */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --page-bg: #0F131A;
+        --card-bg: #182029;          /* thẻ CV tối */
+        --text: #E2E8F0;
+        --primary-text: #7DB3F5;     /* xanh sáng cho tiêu đề mục, liên kết */
+        --border: #2A3644;
+        --chip-bg: #1F3554;          /* chip kỹ năng xanh trầm */
+        --chip-text: #CFE2FA;
+        --shadow: rgba(0, 0, 0, 0.6);
+    }
+}
+
+/* ===== Bản in / xuất PDF ===== */
+@media print {
+    body {
+        background: #FFFFFF;
+        padding: 0;
+    }
+
+    .skip-link {
+        display: none;
+    }
+
+    .cv-card {
+        box-shadow: none;
+        border: 1px solid #cccccc;
+        max-width: none;
+    }
+
+    /* Giữ màu nền sidebar và chip khi in */
+    .sidebar,
+    .skills li {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .content a::after {
+        content: " (" attr(href) ")";
+        font-size: 12px;
+        color: #555555;
+    }
 }
