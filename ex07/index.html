@@ -1,134 +1,51 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Trang khuyến mãi sản phẩm</title>
-  <style>
-    body {
-      background-color: #efefef;
-      font-family: Arial, Helvetica, sans-serif;
-      margin: 0;
-      padding: 20px;
-      color: #222222;
-    }
-
-    .khung {
-      max-width: 900px;
-      margin: 0 auto;
-      background-color: #ffffff;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-      padding-bottom: 24px;
-    }
-
-    h1 {
-      text-align: center;
-      background-color: #c8102e;
-      color: #ffffff;
-      font-size: 28px;
-      margin: 0;
-      padding: 10px 16px;
-    }
-
-    h2 {
-      text-align: center;
-      background-color: #fbe3e8;
-      color: #c8102e;
-      font-weight: bold;
-      font-size: 18px;
-      margin: 0;
-      padding: 6px 16px;
-    }
-
-    .noi-dung {
-      display: flex;
-      align-items: flex-start;
-      padding: 16px 20px 0 20px;
-    }
-
-    .trai {
-      width: 48%;
-      padding-right: 16px;
-      box-sizing: border-box;
-    }
-
-    .phai {
-      width: 52%;
-      padding-left: 16px;
-      border-left: 1px solid #d9d9d9;
-      box-sizing: border-box;
-      overflow: hidden;
-    }
-
-    h3 {
-      color: #c8102e;
-      font-size: 16px;
-      margin-top: 0;
-      margin-bottom: 8px;
-    }
-
-    h3::before {
-      content: "□";
-      margin-right: 6px;
-      font-weight: normal;
-    }
-
-    .muc-cach-thuc {
-      margin-top: 210px;
-    }
-
-    .anh {
-      float: right;
-      width: 155px;
-      margin-left: 14px;
-      margin-bottom: 10px;
-      display: block;
-    }
-
-    ul {
-      padding-left: 18px;
-      margin-top: 0;
-      margin-bottom: 14px;
-    }
-
-    li {
-      font-size: 14px;
-      line-height: 1.45;
-      margin-bottom: 6px;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chương trình khuyến mãi dầu gội dưỡng tóc Double Rich: sản phẩm, đối tượng tham gia và cách thức nhận giải.">
+    <title>Bài 07 - Khuyến mãi dầu gội Double Rich</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div class="khung">
-    <h1>Công nghệ dầu gội dưỡng tóc mới</h1>
-    <h2>TỎA SÁNG CÙNG DOUBLE RICH</h2>
+    <main>
+        <article class="khung-km">
+            <header>
+                <h1>Công nghệ dầu gội dưỡng tóc mới</h1>
+                <p class="dai-phu">Tỏa sáng cùng Double Rich</p>
+            </header>
 
-    <div class="noi-dung">
-      <div class="trai">
-        <div class="muc-cach-thuc">
-          <h3>Cách thức nhận giải</h3>
-          <ul>
-            <li><strong>Giải khuyến khích:</strong> đổi quà tại cửa hàng bán lẻ toàn quốc, từ 15/06/2005 đến 17h ngày 12/08/2005.</li>
-            <li><strong>Giải đặc biệt, nhất, nhì:</strong> cắt mã vạch trên chai dầu gội, gửi kèm phiếu trúng thưởng về văn phòng công ty trước ngày 31/07/2005 (theo dấu bưu điện).</li>
-          </ul>
-        </div>
-      </div>
+            <div class="than-km">
+                <section class="cot" aria-label="Sản phẩm khuyến mãi và đối tượng tham gia">
+                    <img class="anh-sp" src="images/double-rich.jpg" alt="Hộp quà dầu gội Double Rich" width="180" height="217">
 
-      <div class="phai">
-        <img class="anh" src="images/DoubleRich.jpg" alt="Double Rich">
+                    <h2 class="tieu-de-muc">Sản phẩm khuyến mãi</h2>
+                    <ul>
+                        <li>Dầu gội Double Rich mới 200ml, 400ml có tem khuyến mãi.</li>
+                    </ul>
 
-        <h3>Sản phẩm khuyến mãi</h3>
-        <ul>
-          <li>Dầu gội Double Rich mới 200ml, 400ml có tem khuyến mãi.</li>
-        </ul>
+                    <h2 class="tieu-de-muc">Đối tượng tham gia</h2>
+                    <ul>
+                        <li>Áp dụng cho tất cả người tiêu dùng cuối cùng mua sản phẩm khuyến mãi.</li>
+                        <li>Không áp dụng cho nhân viên, nhà phân phối, đại lý và các cá nhân kinh doanh sản phẩm của công ty.</li>
+                    </ul>
+                </section>
 
-        <h3>Đối tượng tham gia</h3>
-        <ul>
-          <li>Áp dụng cho tất cả người tiêu dùng cuối cùng mua sản phẩm khuyến mãi.</li>
-          <li>Không áp dụng cho nhân viên, nhà phân phối, đại lý và các cá nhân kinh doanh sản phẩm của công ty.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
+                <div class="vach-doc" aria-hidden="true"></div>
+
+                <section class="cot" aria-labelledby="cach-nhan-giai">
+                    <h2 id="cach-nhan-giai" class="tieu-de-muc">Cách thức nhận giải</h2>
+                    <ul>
+                        <li><strong>Giải khuyến khích:</strong> đổi quà tại cửa hàng bán lẻ toàn quốc, từ 15/06/2005 đến 17h ngày 12/08/2005.</li>
+                        <li><strong>Giải đặc biệt, nhất, nhì:</strong> cắt mã vạch trên chai dầu gội, gửi kèm phiếu trúng thưởng về văn phòng công ty trước ngày 31/07/2005 (theo dấu bưu điện).</li>
+                    </ul>
+                </section>
+            </div>
+
+            <footer class="chan-km">
+                <p>Chương trình khuyến mãi dầu gội Double Rich – áp dụng từ 15/06/2005 đến 12/08/2005.</p>
+            </footer>
+        </article>
+    </main>
 </body>
 </html>
