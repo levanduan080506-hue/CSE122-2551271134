@@ -1,0 +1,127 @@
+/* ===== Bài 17: Kiểm tra biểu mẫu bằng JavaScript ===== */
+:root {
+    --cam: #c2410c;
+    --vien-form: #fed7aa;
+    --loi: #dc2626;
+    --hop-le: #16a34a;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 40px 12px;
+    background: #fdf3ea;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #1f2937;
+}
+
+/* ===== Thẻ form ===== */
+.the-form {
+    width: 620px;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 32px 30px;
+    background: #FFFFFF;
+    border: 1px solid var(--vien-form);
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(194, 65, 12, 0.08);
+}
+
+.the-form h1 {
+    margin: 0;
+    color: var(--cam);
+    font-size: 28px;
+}
+
+.mo-ta {
+    margin: 4px 0 20px;
+    color: #6b7280;
+}
+
+.nhom {
+    margin-bottom: 14px;
+}
+
+.nhom label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    font-size: 15px;
+    color: #374151;
+}
+
+.nhom input {
+    width: 100%;
+    padding: 11px 13px;
+    border: 2px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.nhom input:focus-visible {
+    outline: 3px solid var(--vien-form);
+    outline-offset: 1px;
+}
+
+/* Ô sai: viền đỏ, nền hồng nhạt; ô hợp lệ: viền xanh */
+.nhom input.loi {
+    border-color: var(--loi);
+    background: #fef2f2;
+}
+
+.nhom input.hop-le {
+    border-color: var(--hop-le);
+}
+
+/* Dòng thông báo dưới mỗi ô */
+.thong-bao {
+    min-height: 1.3em;
+    margin: 6px 0 0;
+    font-size: 14px;
+}
+
+.thong-bao.loi {
+    color: var(--loi);
+}
+
+.thong-bao.hop-le {
+    color: var(--hop-le);
+}
+
+/* ===== Nút đăng ký ===== */
+.the-form button {
+    width: 100%;
+    margin-top: 8px;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: var(--cam);
+    color: #FFFFFF;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.the-form button:hover,
+.the-form button:focus-visible {
+    background: #9a3412;
+}
+
+.thanh-cong {
+    margin: 16px 0 0;
+    padding: 12px;
+    border-radius: 8px;
+    background: #dcfce7;
+    color: #166534;
+    text-align: center;
+}
+
+@media (max-width: 480px) {
+    .the-form {
+        padding: 22px 16px;
+    }
+}
