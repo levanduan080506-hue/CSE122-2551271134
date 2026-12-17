@@ -1,0 +1,18 @@
+/* ===== Bài 26: Bổ sung nhỏ cho Bootstrap ===== */
+
+.nen-trang {
+    min-height: 100vh;
+    background: #e9ecef;
+}
+
+/* Thẻ form rộng tối đa 760px, căn giữa */
+.the-form {
+    max-width: 760px;
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+/* legend mặc định của Bootstrap nổi (float); đưa về dòng riêng */
+fieldset legend {
+    float: none;
+}

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Form đăng ký tham gia CLB Lập trình Web dựng bằng Bootstrap 5, có kiểm tra hợp lệ.">
+    <title>Bài 26 - Đăng ký CLB Lập trình Web</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="nen-trang">
+    <main class="container py-5">
+        <div class="card border-0 shadow-sm mx-auto the-form">
+            <div class="card-header bg-success text-white text-center py-3">
+                <h1 class="h3 mb-0">Đăng ký tham gia CLB Lập trình Web</h1>
+            </div>
+
+            <div class="card-body p-4">
+                <form id="form-dang-ky" class="row g-3" novalidate>
+                    <div class="col-md-6">
+                        <label for="ho-ten" class="form-label">Họ và tên</label>
+                        <input type="text" class="form-control" id="ho-ten" name="fullname" placeholder="Nguyễn Văn A" autocomplete="name" required>
+                        <div class="invalid-feedback">Vui lòng nhập họ và tên.</div>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="ma-sv" class="form-label">Mã sinh viên</label>
+                        <input type="text" class="form-control" id="ma-sv" name="student_id" placeholder="22xxxxxx" inputmode="numeric" pattern="[0-9]{8,10}" required>
+                        <div class="invalid-feedback">Mã sinh viên gồm 8–10 chữ số.</div>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" name="email" placeholder="sv@tlu.edu.vn" autocomplete="email" required>
+                        <div class="invalid-feedback">Email chưa đúng định dạng.</div>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="sdt" class="form-label">Số điện thoại</label>
+                        <input type="tel" class="form-control" id="sdt" name="phone" placeholder="09xxxxxxxx" pattern="0[0-9]{9}" autocomplete="tel" required>
+                        <div class="invalid-feedback">Số điện thoại gồm 10 chữ số, bắt đầu bằng 0.</div>
+                    </div>
+
+                    <fieldset class="col-12">
+                        <legend class="form-label fs-6 mb-2">Trình độ</legend>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="level" id="co-ban" value="co-ban" checked>
+                            <label class="form-check-label" for="co-ban">Cơ bản</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="level" id="kha" value="kha">
+                            <label class="form-check-label" for="kha">Khá</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="level" id="tot" value="tot">
+                            <label class="form-check-label" for="tot">Tốt</label>
+                        </div>
+                    </fieldset>
+
+                    <div class="col-12">
+                        <label for="lop" class="form-label">Chọn lớp</label>
+                        <select class="form-select" id="lop" name="class" required>
+                            <option value="" disabled>-- Chọn lớp --</option>
+                            <option selected>67CNTT1</option>
+                            <option>67CNTT2</option>
+                            <option>67KTPM1</option>
+                            <option>67HTTT1</option>
+                        </select>
+                        <div class="invalid-feedback">Vui lòng chọn lớp.</div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="cam-ket" name="commit" required>
+                            <label class="form-check-label" for="cam-ket">Tôi cam kết tự làm bài và quay video OBS</label>
+                            <div class="invalid-feedback">Bạn cần đồng ý cam kết trước khi đăng ký.</div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 d-grid gap-2 d-sm-flex justify-content-sm-end">
+                        <button type="reset" class="btn btn-outline-secondary btn-lg px-4">Nhập lại</button>
+                        <button type="submit" class="btn btn-success btn-lg px-4">Đăng ký</button>
+                    </div>
+                </form>
+
+                <div class="alert alert-success mt-4 mb-0" id="thanh-cong" role="status" hidden></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
