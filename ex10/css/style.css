@@ -1,99 +1,206 @@
-/* Bài CSS - Form liên hệ */
-* { box-sizing: border-box; }
+/* ===== Biến màu dùng chung ===== */
+:root {
+    --primary: #0f766e;          /* xanh ngọc: header, viền focus, nút Gửi */
+    --primary-dark: #0b5e58;     /* nút Gửi khi hover */
+    --muted: #e2e8f0;            /* nền nút Nhập lại */
+    --muted-hover: #cbd5e1;
+    --page-bg: #EEF1F8;
+    --card-bg: #FFFFFF;
+    --input-bg: #FFFFFF;
+    --text: #1F2937;
+    --text-light: #FFFFFF;
+    --label: #374151;
+    --border: #CBD5E1;           /* viền ô nhập */
+    --focus-ring: rgba(15, 118, 110, 0.15);
+    --shadow: rgba(0, 0, 0, 0.12);
+    --status-bg: #e6f4f2;        /* nền thông báo gửi thành công */
+    --status-text: #0b5e58;
+}
+
+* {
+    box-sizing: border-box;
+}
 
 body {
-  margin: 0;
-  padding: 36px 20px;
-  background: #eef1f6;
-  font-family: Arial, Helvetica, sans-serif;
-  color: #222;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--page-bg);
+    color: var(--text);
+    margin: 0;
+    padding: 40px 16px;
 }
 
-.contact {
-  max-width: 806px;
-  margin: 0 auto;
-  background: #fff;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 10px 28px rgba(30, 50, 90, .15);
+.form-card {
+    max-width: 660px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px var(--shadow);
 }
 
-.head {
-  padding: 24px 32px 14px;
-  background: #35736d;
-  color: #fff;
-}
-.head h1 { margin: 0 0 4px; font-size: 24px; }
-.head p  { margin: 0; font-size: 13.5px; }
-
-form { padding: 28px 32px 30px; }
-
-.row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0;
-  margin-bottom: 14px;
-}
-.field { display: flex; flex-direction: column; }
-.field.full { margin-bottom: 16px; }
-
-label {
-  margin-bottom: 8px;
-  font-weight: bold;
-  font-size: 13px;
-  color: #2a3550;
+.form-header {
+    background: var(--primary);
+    color: var(--text-light);
+    padding: 20px 26px;
 }
 
-input[type="text"], input[type="email"], input[type="tel"], select, textarea {
-  width: 100%;
-  padding: 0 16px;
-  height: 46px;
-  font-family: inherit;
-  font-size: 14.5px;
-  color: #111;
-  background: #fff;
-  border: 1px solid #dfe5ee;
-  border-radius: 8px;
-}
-select { width: calc(100% - 30px); }
-textarea { height: 104px; padding: 14px 16px; resize: vertical; }
-
-input:focus, select:focus, textarea:focus {
-  outline: none;
-  border-color: #35736d;
-  box-shadow: 0 0 0 3px rgba(53, 115, 109, .18);
+.form-header h1 {
+    margin: 0 0 6px;
+    font-size: 26px;
 }
 
-/* Ô đồng ý */
-.consent {
-  display: grid;
-  grid-template-columns: 1fr 190px;
-  align-items: center;
-  margin-bottom: 22px;
-  font-size: 14px;
-  color: #222;
+.form-header p {
+    margin: 0;
+    font-size: 15px;
+    opacity: 0.9;
 }
-.consent input { justify-self: center; }
-.consent label { margin: 0; font-weight: normal; font-size: 14px; color: #222; }
 
-.buttons { display: flex; gap: 12px; }
-button {
-  padding: 14px 27px;
-  font-family: inherit;
-  font-size: 15px;
-  border: 0;
-  border-radius: 8px;
-  cursor: pointer;
+.contact-form {
+    padding: 22px 26px 26px;
 }
-.gui  { color: #fff; background: #35736d; }
-.gui:hover { background: #2a5d58; }
-.nhap { color: #2a3550; background: #e6eaf1; }
-.nhap:hover { background: #d9dfe9; }
 
-@media (max-width: 600px) {
-  body { padding: 10px; }
-  .row { grid-template-columns: 1fr; gap: 14px; }
-  select { width: 100%; }
-  .consent { grid-template-columns: auto 1fr; gap: 10px; }
-  form, .head { padding-left: 18px; padding-right: 18px; }
+.two-col-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.field {
+    margin-bottom: 16px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--label);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--text);
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.field input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* Dòng gợi ý dưới ô nhập */
+.field-hint {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--label);
+}
+
+/* Checkbox: viền focus gọn khi dùng bàn phím, không dùng vầng sáng của ô nhập */
+.consent-row input:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* Thông báo sau khi gửi */
+.form-status {
+    margin: 0 0 16px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    background: var(--status-bg);
+    color: var(--status-text);
+    font-size: 14px;
+}
+
+.form-status[hidden] {
+    display: none;
+}
+
+.consent-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.consent-row input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--primary);
+}
+
+.button-group {
+    display: flex;
+    gap: 12px;
+}
+
+.button-group button {
+    padding: 11px 24px;
+    font-family: inherit;
+    font-size: 15px;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-submit {
+    background: var(--primary);
+    color: var(--text-light);
+}
+
+.btn-submit:hover {
+    background: var(--primary-dark);
+}
+
+.btn-reset {
+    background: var(--muted);
+    color: var(--text);
+}
+
+.btn-reset:hover {
+    background: var(--muted-hover);
+}
+
+@media (max-width: 560px) {
+    .two-col-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+
+/* ===== Dark mode: tự bật khi hệ điều hành/trình duyệt để chế độ tối ===== */
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;          /* checkbox, select... của trình duyệt cũng chuyển tối */
+        --page-bg: #0F1419;
+        --card-bg: #172026;          /* thẻ form tối */
+        --input-bg: #0F1A20;         /* ô nhập tối hơn thẻ một chút */
+        --text: #E5E7EB;
+        --label: #CBD5E1;
+        --border: #334155;
+        --muted: #2A3441;            /* nút Nhập lại */
+        --muted-hover: #364152;
+        --focus-ring: rgba(45, 212, 191, 0.25);
+        --shadow: rgba(0, 0, 0, 0.6);
+        --status-bg: #12332f;
+        --status-text: #a7f3d0;
+    }
 }
