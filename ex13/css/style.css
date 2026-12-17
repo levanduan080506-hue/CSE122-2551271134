@@ -1,0 +1,88 @@
+/* ===== Bài 13: Đồng hồ số ===== */
+:root {
+    --nen-dong-ho: #000000;
+    --do: #c62828;
+    --nen-trang: #f2f2f2;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 12px;
+    background: var(--nen-trang);
+    font-family: "Times New Roman", Times, serif;
+}
+
+.khung-bai {
+    width: 520px;
+    max-width: 100%;
+}
+
+/* Tiêu đề chỉ dành cho trình đọc màn hình */
+.an-di {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* ===== Mặt đồng hồ nền đen ===== */
+.dong-ho {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    padding: 48px 24px;
+    background: var(--nen-dong-ho);
+    border-radius: 14px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* Ảnh gốc 16×21px, phóng lên cao 52px; giữ nét điểm ảnh */
+.dong-ho img {
+    height: 52px;
+    width: auto;
+    image-rendering: pixelated;
+}
+
+/* Tách nhóm giờ – phút – giây bằng khoảng trống quanh dấu hai chấm */
+.hai-cham {
+    margin: 0 4px;
+}
+
+/* ===== Lời chào ===== */
+.chao {
+    margin: 40px auto 0;
+    width: 85%;
+    padding: 18px 12px;
+    background: #FFFFFF;
+    border-radius: 14px;
+    color: var(--do);
+    font-size: 40px;
+    text-align: center;
+}
+
+/* Màn hình hẹp: thu nhỏ chữ số */
+@media (max-width: 480px) {
+    .dong-ho {
+        padding: 32px 12px;
+        gap: 2px;
+    }
+
+    .dong-ho img {
+        height: 34px;
+    }
+
+    .chao {
+        font-size: 28px;
+    }
+}

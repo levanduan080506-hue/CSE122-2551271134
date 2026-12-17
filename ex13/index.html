@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Đồng hồ số hh:mm:ss ghép từ ảnh chữ số, tự cập nhật mỗi giây, kèm lời chào theo buổi.">
+    <title>Bài 13 - Đồng hồ số</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="khung-bai">
+        <h1 class="an-di">Đồng hồ số</h1>
+
+        <!-- Đồng hồ: 6 chữ số + 2 dấu hai chấm, đều là ảnh gif -->
+        <div class="dong-ho" id="dong-ho" role="timer" aria-label="Đồng hồ số">
+            <img src="images/00.gif" alt="" class="chu-so" id="gio-chuc">
+            <img src="images/00.gif" alt="" class="chu-so" id="gio-donvi">
+            <img src="images/haicham.gif" alt="" class="hai-cham">
+            <img src="images/00.gif" alt="" class="chu-so" id="phut-chuc">
+            <img src="images/00.gif" alt="" class="chu-so" id="phut-donvi">
+            <img src="images/haicham.gif" alt="" class="hai-cham">
+            <img src="images/00.gif" alt="" class="chu-so" id="giay-chuc">
+            <img src="images/00.gif" alt="" class="chu-so" id="giay-donvi">
+        </div>
+
+        <!-- Lời chào theo giờ hệ thống -->
+        <p class="chao" id="loi-chao">Xin chào</p>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
