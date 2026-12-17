@@ -1,0 +1,92 @@
+/* ===== Bài 19: Trang giới thiệu địa danh ===== */
+:root {
+    --vang: #C9A227;
+    --cam: #E07B00;
+    --do: #C62828;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #FFFFFF;
+    color: #222;
+    font-family: "Times New Roman", Times, serif;
+}
+
+/* Bố cục bằng float như gợi ý của đề; .trang tự bao các phần tử nổi (flow-root) */
+.trang {
+    display: flow-root;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 24px;
+}
+
+/* ===== Ảnh đồi cát: cột trái ~1/3 ===== */
+.anh-doi-cat {
+    float: left;
+    width: 33%;
+    max-width: 420px;
+    margin: 0 32px 16px 0;
+}
+
+.anh-doi-cat img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+}
+
+/* Phần nội dung không chảy xuống dưới ảnh */
+.noi-dung {
+    overflow: hidden;
+}
+
+/* ===== Tiêu đề vàng có bóng đổ ===== */
+.noi-dung h1 {
+    margin: 0 0 14px;
+    color: var(--vang);
+    font-size: 40px;
+    text-shadow: 2px 2px 3px rgba(0, 0, 0, 0.25);
+}
+
+/* ===== Khối chữ viền nét đứt màu cam ===== */
+.khung-chu {
+    padding: 14px 28px;
+    border: 2px dashed var(--cam);
+    border-radius: 10px;
+}
+
+.khung-chu p {
+    margin: 12px 0;
+    font-size: 18px;
+    line-height: 1.9;
+    text-align: justify;
+}
+
+/* Từ nhấn mạnh tô đỏ, in đậm */
+.nhan-manh {
+    color: var(--do);
+    font-weight: bold;
+}
+
+/* ===== Điện thoại: ảnh nằm trên, chữ bên dưới ===== */
+@media (max-width: 700px) {
+    .anh-doi-cat {
+        float: none;
+        width: 100%;
+        max-width: none;
+        margin: 0 0 20px;
+    }
+
+    .noi-dung h1 {
+        font-size: 30px;
+    }
+
+    .khung-chu {
+        padding: 8px 16px;
+    }
+}
