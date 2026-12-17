@@ -1,43 +1,130 @@
-/* Bài CSS - Thư viện ảnh (figure / figcaption) */
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  padding: 36px 20px 40px;
-  background: #0b1428;
-  color: #e8ecf5;
-  font-family: Arial, Helvetica, sans-serif;
+/* ===== Biến màu dùng chung ===== */
+:root {
+    --page-bg: #0f172a;          /* nền trang xanh đen */
+    --card-bg: #1e293b;          /* nền thẻ figure */
+    --text: #e2e8f0;             /* chữ chính, chú thích ảnh */
+    --muted: #94a3b8;            /* dòng mô tả */
+    --accent: #38bdf8;           /* viền focus và hover */
+    --shadow: rgba(0, 0, 0, 0.45);
 }
 
-header { text-align: center; margin-bottom: 26px; }
-header h1 { margin: 0 0 8px; font-size: 32px; color: #e8ecf5; }
-header p  { margin: 0; font-size: 17px; color: #8d9bb8; }
+* {
+    box-sizing: border-box;
+}
 
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  max-width: 1340px;
-  margin: 0 auto;
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--page-bg);
+    color: var(--text);
+    margin: 0;
+    padding: 32px 16px;
+}
+
+.thu-vien {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    text-align: center;
+}
+
+.mo-ta {
+    margin: 0 0 24px;
+    color: var(--muted);
+    font-size: 14px;
+    text-align: center;
+}
+
+.luoi-anh {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
 }
 
 figure {
-  margin: 0;
-  background: #172036;
-  border-radius: 12px;
-  overflow: hidden;
-}
-figure img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 422 / 224;
-  object-fit: cover;
-}
-figcaption {
-  padding: 16px 18px;
-  font-size: 16px;
-  color: #d5dcec;
+    margin: 0;
+    background: var(--card-bg);
+    border-radius: 10px;
+    overflow: hidden;
 }
 
-@media (max-width: 900px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 560px) { .gallery { grid-template-columns: 1fr; } }
+figure img {
+    display: block;
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+}
+
+figcaption {
+    padding: 12px 14px;
+    font-size: 14px;
+}
+
+/* ===== Hiệu ứng khi rê chuột / focus bàn phím ===== */
+figure {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+figure:hover,
+figure:focus-within {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px var(--shadow);
+}
+
+/* Liên kết bọc ảnh: giữ phần ảnh phóng to nằm gọn trong khung */
+.anh-link {
+    display: block;
+    overflow: hidden;
+}
+
+figure img {
+    transition: transform 0.35s ease;
+}
+
+figure:hover img,
+figure:focus-within img {
+    transform: scale(1.05);
+}
+
+.anh-link:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: -3px;
+}
+
+/* Tắt chuyển động cho người dùng bật "giảm chuyển động" trong hệ điều hành */
+@media (prefers-reduced-motion: reduce) {
+    figure,
+    figure img {
+        transition: none;
+    }
+}
+
+/* ===== Footer ===== */
+.site-footer {
+    max-width: 1000px;
+    margin: 28px auto 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--card-bg);
+    text-align: center;
+}
+
+.site-footer p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+@media (max-width: 760px) {
+    .luoi-anh {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .luoi-anh {
+        grid-template-columns: 1fr;
+    }
+}
