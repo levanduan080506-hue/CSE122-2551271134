@@ -1,87 +1,169 @@
+/* ===== Biến màu dùng chung ===== */
 :root {
-    --sea-light: #7ec8e3;
-    --sea-dark: #0a5c8a;
-    --heading: #0b3d5c;
+    --sea-light: #7ec8e3;        /* xanh biển nhạt (đầu gradient) */
+    --sea-dark: #0a5c8a;         /* xanh biển đậm (cuối gradient) */
+    --navy: #0b3d5c;             /* xanh đậm: tiêu đề, sapo, drop cap */
+    --accent: var(--navy);       /* màu chữ tiêu đề và drop cap */
+    --card-bg: #FFFFFF;          /* thẻ trắng đặc theo đặc tả */
+    --text-light: #FFFFFF;
+    --text-body: #222222;
+    --shadow: rgba(0, 0, 0, 0.45);
+    --muted: #5b6b78;            /* chữ phụ ở footer */
+    --border-soft: #e3e9ee;      /* đường kẻ trên footer */
 }
 
+/* ===== Thiết lập chung ===== */
+* {
+    box-sizing: border-box;
+}
+
+html,
 body {
     margin: 0;
-    padding: 20px 0;
+    padding: 0;
+}
+
+/* ===== Nền toàn trang: dải xanh biển chuyển sắc ===== */
+body {
+    font-family: "Times New Roman", Times, serif;   /* hỗ trợ đầy đủ dấu tiếng Việt */
+    background: linear-gradient(180deg, var(--sea-light), var(--sea-dark));
     min-height: 100vh;
-    background: linear-gradient(var(--sea-light), var(--sea-dark));
-    background-attachment: fixed;
+    display: flex;                 /* căn giữa khối bài viết */
+    justify-content: center;
+    align-items: center;
+    padding: 40px 16px;
+    overflow-x: hidden;
 }
 
-.wrapper {
-    background: linear-gradient(var(--sea-light), var(--sea-dark));
-    padding: 20px;
-    width: 90%;
-    margin: auto;
-    max-width: 800px;
-}
-
-.card {
-    background-color: white;
-    border-radius: 10px;
-    padding: 20px;
-    margin: auto;
-    overflow: auto;
-}
-
-h1 {
-    text-align: center;
-    color: var(--heading);
-    font-weight: bold;
-    font-size: 25px;
-}
-
-.intro {
-    background-color: var(--heading);
-    color: #ffffff;
-    border-radius: 6px;
-    font-style: italic; /* in nghiêng */
-    padding: 6px;
-    text-align: left;
-}
-
-.content {
-    text-align: justify; /* căn đều hai bên */
-}
-
-.content p::first-letter {
-    font-size: 3rem;
-    color: var(--heading);
-    font-weight: bold;
-    float: left;
-    margin: 0 5px;
-}
-
-.photo {
-    float: right;
-    width: 30%;
-    max-width: 250px;
-    margin: 20px 0 20px 15px;
-}
-
-.photo img {
+main {
     width: 100%;
-    height: auto;
-    border-radius: 8px;
-    display: block;
 }
 
-.photo figcaption {
-    font-size: 12px;
+/* ===== Khung bài viết ===== */
+.article-card {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 28px;
+    background: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: 0 15px 40px var(--shadow);   /* đổ bóng sâu */
+    display: flow-root;            /* bao trọn ảnh float */
+}
+
+/* ===== Tiêu đề ===== */
+.article-card h1 {
+    margin: 0 0 20px;
+    font-size: 30px;
+    color: var(--accent);
     text-align: center;
-    color: var(--heading);
-    margin-top: 4px;
 }
 
+/* ===== Đoạn dẫn nhập (Sapo) ===== */
+.lead {
+    margin: 0 0 20px;
+    padding: 14px 18px;
+    background: var(--navy);
+    color: var(--text-light);
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.6;
+    border-radius: 6px;
+}
+
+/* ===== Ảnh nổi bên phải ===== */
+.float-img {
+    float: right;
+    width: 330px;
+    max-width: 45%;
+    height: auto;
+    margin: 0 0 14px 20px;
+    border-radius: 8px;
+}
+
+/* ===== Hai đoạn thân bài ===== */
+.body-text {
+    margin: 0 0 16px;
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--text-body);
+    text-align: justify;
+}
+
+.body-text:last-of-type {
+    margin-bottom: 0;
+}
+
+/* ===== Chữ cái đầu rơi (Drop Cap) ===== */
+p.body-text::first-letter {
+    float: left;
+    font-size: 3rem;
+    font-weight: bold;
+    color: var(--accent);
+    line-height: 0.85;
+    padding: 0.1rem 0.4rem 0 0;
+}
+
+/* ===== Footer bài viết ===== */
+.article-footer {
+    clear: both;                   /* nằm dưới ảnh float */
+    margin-top: 20px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-soft);
+}
+
+.article-footer p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+}
+
+/* ===== Màn hình nhỏ (điện thoại) ===== */
 @media (max-width: 600px) {
-    .photo {
+    body {
+        padding: 16px 10px;
+    }
+
+    .article-card {
+        padding: 18px 16px;
+    }
+
+    .article-card h1 {
+        font-size: 24px;
+    }
+
+    .lead,
+    .body-text {
+        font-size: 16px;
+    }
+
+    .float-img {
         float: none;
+        display: block;
         width: 100%;
         max-width: 100%;
-        margin: 15px 0;
+        margin: 0 0 16px;
+    }
+
+    /* Drop cap nhỏ lại để luôn thẳng hàng trên màn hình hẹp */
+    p.body-text::first-letter {
+        font-size: 2.4rem;
+        line-height: 0.9;
+        padding: 0.15rem 0.3rem 0 0;
+    }
+}
+
+/* ===== Dark mode: tự bật khi hệ điều hành/trình duyệt để chế độ tối ===== */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --sea-light: #0e3a52;        /* biển đêm */
+        --sea-dark: #03121c;
+        --card-bg: #16212a;          /* khung bài viết tối */
+        --text-body: #DCE6EC;        /* chữ thân bài sáng */
+        --accent: #7ec8e3;           /* tiêu đề, drop cap: xanh biển sáng */
+        --navy: #0f4c73;             /* nền sapo sáng hơn để nổi trên khung tối */
+        --shadow: rgba(0, 0, 0, 0.7);
+        --muted: #9fb3c2;
+        --border-soft: #2a3a47;
     }
 }
