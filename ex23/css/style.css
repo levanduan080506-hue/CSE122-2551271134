@@ -1,0 +1,115 @@
+/* ===== Bài 23: Thư viện ảnh hiệu ứng Hover ===== */
+:root {
+    --nen: #f5f7fb;
+    --chu-dam: #0f172a;
+    --chu-phu: #64748b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--nen);
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--chu-dam);
+}
+
+.dau-trang {
+    padding: 36px 16px 8px;
+    text-align: center;
+}
+
+.dau-trang h1 {
+    margin: 0 0 6px;
+    font-size: 32px;
+}
+
+.dau-trang p {
+    margin: 0;
+    color: var(--chu-phu);
+}
+
+/* ===== Lưới ảnh 3 cột, gap 16px ===== */
+.luoi-anh {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 24px 20px 40px;
+}
+
+/* ===== Ô ảnh: bo góc, đổ bóng, cắt phần ảnh phóng to ===== */
+.o-anh {
+    position: relative;
+    margin: 0;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.15);
+    cursor: pointer;
+}
+
+.o-anh img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+/* Lớp phủ tên: gradient từ trong suốt đến đen, căn đáy ảnh */
+.o-anh figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 40px 16px 12px;
+    background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.7));
+    color: #FFFFFF;
+    font-size: 17px;
+    transition: padding-bottom 0.4s ease, font-size 0.4s ease;
+}
+
+/* Hover (hoặc chọn bằng phím Tab): phóng to ảnh, lớp phủ trượt lên rõ hơn */
+.o-anh:hover img,
+.o-anh:focus-visible img {
+    transform: scale(1.12);
+}
+
+.o-anh:hover figcaption,
+.o-anh:focus-visible figcaption {
+    padding-bottom: 20px;
+    font-size: 20px;
+}
+
+.o-anh:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o-anh img,
+    .o-anh figcaption {
+        transition: none;
+    }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+    .luoi-anh {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
+    .luoi-anh {
+        grid-template-columns: 1fr;
+    }
+
+    .dau-trang h1 {
+        font-size: 24px;
+    }
+}
