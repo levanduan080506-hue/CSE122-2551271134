@@ -3,99 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trang giới thiệu Đà Nẵng</title>
-
-    <style>
-        .khung {
-            max-width: 700px;
-            margin: 0 auto;
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-        }
-
-        h1 {
-            text-align: center;
-            color: #1565C0;
-            font-size: 24px;
-            margin-bottom: 20px;
-        }
-
-        .chu_to {
-            font-size: 40px;
-        }
-
-        .anh {
-            display: block;
-            width: 100%;
-            border-radius: 12px;
-            margin: 0 auto 10px auto;
-        }
-
-        .doan1, .doan2 {
-            margin-bottom: 15px;
-            text-align: justify;
-        }
-
-        .doan1::first-letter,
-        .doan2::first-letter {
-            font-size: 45px;
-            color: #C62828;
-            float: left;
-            line-height: 1;
-            padding-right: 6px;
-            font-weight: bold;
-        }
-
-        .tieudephu {
-            background-color: #1565C0;
-            color: #FFFFFF;
-            text-align: right;
-            padding: 10px 15px;
-            font-size: 21px;
-            margin: 20px 0;
-        }
-
-        p {
-            font-size: 16px;
-        }
-    </style>
+    <meta name="description" content="Giới thiệu Đà Nẵng – thành phố đáng sống: sông Hàn, Cầu Rồng, Bà Nà Hills, bán đảo Sơn Trà.">
+    <title>Bài 04 - Đà Nẵng thành phố đáng sống</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
+    <main>
+        <article>
+            <header>
+                <h1>Đà Nẵng <span>Thành phố đáng sống</span></h1>
+            </header>
 
-    <div class="khung">
+            <img class="anh-banner" src="images/da-nang.jpg" alt="Toàn cảnh Đà Nẵng về đêm bên sông Hàn" width="1920" height="1280">
 
-        <h1>
-            <span class="chu_to">ĐÀ NẴNG</span>
-            <br>
-            THÀNH PHỐ ĐÁNG SỐNG
-        </h1>
+            <section aria-label="Giới thiệu Đà Nẵng">
+                <p>Đà Nẵng nằm bên bờ sông Hàn, nổi bật với những cây cầu độc đáo như Cầu Rồng phun lửa và nước, Cầu Sông Hàn quay giữa đêm. Thành phố còn có <strong>Bà Nà Hills</strong> trên núi cao và <strong>bán đảo Sơn Trà</strong> xanh mát.</p>
+            </section>
 
-        <img class="anh" src="images/da-nang.jpg" alt="Cầu Rồng và thành phố Đà Nẵng">
+            <section aria-labelledby="cau-rong">
+                <h2 id="cau-rong">Cầu Rồng – biểu tượng sông Hàn</h2>
 
-        <p class="doan1">
+                <p>Mỗi tối cuối tuần, người dân và du khách lại tụ tập hai bên bờ sông để xem Cầu Rồng phun lửa. Ẩm thực miền Trung với mì Quảng, bánh xèo, hải sản tươi ngon càng làm nên sức hút của thành phố đáng sống nhất Việt Nam.</p>
+            </section>
 
-    Đà Nẵng nằm bên bờ sông Hàn, nổi bật với những cây cầu
-
-    độc đáo như Cầu Rồng phun lửa và nước, Cầu Sông Hàn quay
-
-    giữa đêm. Thành phố còn có <b>Bà Nà Hills</b> trên núi cao
-
-    và <b>bán đảo Sơn Trà</b> xanh mát.
-
-</p>
-        <div class="tieudephu">
-            Cầu Rồng – biểu tượng sông Hàn
-        </div>
-
-        <p class="doan2">
-            Mỗi tối cuối tuần, người dân và du khách lại tụ tập hai bên
-            bờ sông để xem Cầu Rồng phun lửa. Ẩm thực miền Trung với
-            mì Quảng, bánh xèo, hải sản tươi ngon càng làm nên sức hút
-            của thành phố đáng sống nhất Việt Nam.
-        </p>
-
-    </div>
-
+            <footer class="page-footer">
+                <p>&copy; 2024 Bài viết giới thiệu Đà Nẵng – bài tập ex04, môn CSE122</p>
+            </footer>
+        </article>
+    </main>
 </body>
 </html>
