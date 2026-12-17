@@ -1,0 +1,24 @@
+/* ===== Bài 25: Bổ sung nhỏ cho Bootstrap ===== */
+
+/* Ảnh trong thẻ cùng tỉ lệ để 3 thẻ đều nhau */
+.card-img-top {
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+}
+
+/* Thẻ nhích lên khi rê chuột */
+.card {
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.12) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card {
+        transition: none;
+    }
+}
