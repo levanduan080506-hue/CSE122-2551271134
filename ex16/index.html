@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ứng dụng danh sách việc cần làm: thêm, xoá, đánh dấu hoàn thành bằng JavaScript.">
+    <title>Bài 16 - Danh sách việc cần làm</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="ung-dung">
+        <header class="dau-the">
+            <h1>Danh sách việc cần làm</h1>
+            <p>Thêm việc mới, đánh dấu hoàn thành hoặc xoá — tất cả bằng JavaScript.</p>
+        </header>
+
+        <form class="form-them" id="form-them">
+            <label for="o-viec" class="an-di">Việc cần làm</label>
+            <input type="text" id="o-viec" name="task" placeholder="Nhập việc cần làm…" autocomplete="off" maxlength="120">
+            <button type="submit">Thêm</button>
+        </form>
+
+        <ul class="danh-sach" id="danh-sach">
+            <!-- Các việc được tạo bằng JavaScript -->
+        </ul>
+
+        <p class="dem-viec" id="dem-viec" aria-live="polite"></p>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
