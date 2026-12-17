@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bố cục trang 4 vùng bằng CSS Grid: banner, menu dọc, nội dung chính và cột quảng cáo.">
+    <title>Bài 21 - Bố cục trang 4 vùng</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="bo-cuc">
+        <!-- Vùng 1: banner -->
+        <header class="banner">
+            <img src="images/LogoTT.gif" alt="Logo Trung tâm Tin học" width="96" height="96">
+            <p class="ten-he-thong">Hệ thống bài tập Lập trình Web</p>
+        </header>
+
+        <!-- Vùng 2: menu dọc -->
+        <nav class="menu-doc" aria-label="Chủ đề bài tập">
+            <ul>
+                <li><a href="#" aria-current="page">Ngôn ngữ HTML</a></li>
+                <li><a href="#">Ngôn ngữ JavaScript</a></li>
+                <li><a href="#">Các đối tượng trong JavaScript</a></li>
+                <li><a href="#">CSS và bố cục hiện đại</a></li>
+            </ul>
+        </nav>
+
+        <!-- Vùng 3: nội dung chính -->
+        <main class="noi-dung">
+            <h1>Bài tập HTML cơ bản</h1>
+
+            <nav class="menu-con" aria-label="Bài tập con">
+                <ul>
+                    <li><a href="#">Đảo chuỗi</a></li>
+                    <li><a href="#">Phân tích chuỗi</a></li>
+                    <li><a href="#">Tìm và thay thế</a></li>
+                </ul>
+            </nav>
+
+            <section class="hop-noi-dung">
+                <p>Thiết kế trang web có nội dung như sau:</p>
+                <p class="mau">
+                    Trung Tâm Tin học – ĐH KHTN<br>
+                    Chào mừng các bạn đến với ngôn ngữ HTML
+                </p>
+            </section>
+        </main>
+
+        <!-- Vùng 4: cột quảng cáo -->
+        <aside class="quang-cao" aria-label="Quảng cáo">
+            <a href="#"><img src="images/Qcao01.gif" alt="Quảng cáo 1" width="130" height="180"></a>
+            <a href="#"><img src="images/Qcao02.gif" alt="Quảng cáo 2" width="136" height="210"></a>
+        </aside>
+    </div>
+</body>
+</html>

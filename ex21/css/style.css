@@ -1,0 +1,197 @@
+/* ===== Bài 21: Bố cục trang 4 vùng (CSS Grid) ===== */
+:root {
+    --do: #C62828;
+    --do-dam: #8E0000;
+    --vang: #FFE082;
+    --vien: #e0e0e0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #FFFFFF;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #222;
+}
+
+/* Lưới 3 cột × 2 hàng: banner trải hết hàng trên */
+.bo-cuc {
+    display: grid;
+    grid-template-columns: 200px 1fr 160px;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+        "banner banner banner"
+        "menu   noidung quangcao";
+    min-height: 100vh;
+}
+
+/* ===== Vùng 1: banner ===== */
+.banner {
+    grid-area: banner;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 24px;
+    /* Ảnh nền banner (760×96) đặt sát phải, phần còn lại là màu đỏ */
+    background: var(--do) url("../images/Nen_banner.jpg") right center / auto 100% no-repeat;
+}
+
+.banner img {
+    width: 64px;
+    height: 64px;
+}
+
+.ten-he-thong {
+    margin: 0;
+    color: #FFFFFF;
+    font-size: 26px;
+    font-weight: bold;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* ===== Vùng 2: menu dọc ===== */
+.menu-doc {
+    grid-area: menu;
+    background: linear-gradient(to bottom, var(--do), var(--do-dam));
+}
+
+.menu-doc ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.menu-doc a {
+    display: block;
+    padding: 14px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.menu-doc a:hover,
+.menu-doc a:focus-visible,
+.menu-doc a[aria-current="page"] {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+/* ===== Vùng 3: nội dung chính ===== */
+.noi-dung {
+    grid-area: noidung;
+    padding: 20px 26px;
+    background: #FFFFFF;
+}
+
+.noi-dung h1 {
+    margin: 6px 0 16px;
+    color: var(--do);
+    font-size: 28px;
+}
+
+/* Hộp vàng chứa menu con */
+.menu-con {
+    margin-bottom: 22px;
+    padding: 12px 20px;
+    background: var(--vang);
+    border-radius: 6px;
+}
+
+.menu-con ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 28px;
+    margin: 0;
+    padding-left: 18px;
+}
+
+.menu-con a {
+    color: #222;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+.menu-con a:hover,
+.menu-con a:focus-visible {
+    color: var(--do);
+    text-decoration: underline;
+}
+
+.hop-noi-dung {
+    padding: 16px 20px 24px;
+    border: 1px solid var(--vien);
+    border-radius: 6px;
+    font-size: 18px;
+}
+
+.mau {
+    text-align: center;
+}
+
+/* ===== Vùng 4: cột quảng cáo ===== */
+.quang-cao {
+    grid-area: quangcao;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 10px;
+}
+
+.quang-cao img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== Máy tính bảng: quảng cáo xuống dưới nội dung ===== */
+@media (max-width: 900px) {
+    .bo-cuc {
+        grid-template-columns: 200px 1fr;
+        grid-template-areas:
+            "banner banner"
+            "menu   noidung"
+            "menu   quangcao";
+    }
+
+    .quang-cao {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    /* Màn hẹp: bỏ ảnh nền để chữ ảnh không đè lên tên hệ thống */
+    .banner {
+        background-image: none;
+    }
+}
+
+/* ===== Điện thoại: gộp về 1 cột ===== */
+@media (max-width: 600px) {
+    .bo-cuc {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        grid-template-areas:
+            "banner"
+            "menu"
+            "noidung"
+            "quangcao";
+    }
+
+    .ten-he-thong {
+        font-size: 20px;
+    }
+
+    .banner img {
+        width: 48px;
+        height: 48px;
+    }
+
+    .noi-dung {
+        padding: 16px;
+    }
+}
