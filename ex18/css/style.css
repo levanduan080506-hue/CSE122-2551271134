@@ -1,0 +1,130 @@
+/* ===== Bài 18: Trang bài viết kèm danh sách ===== */
+:root {
+    --cam: #E65100;
+    --xanh: #2E7D32;
+    --nen-khoi: #f4fbf4;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #fffdf7;
+    color: #222;
+    font-family: "Times New Roman", Times, serif;
+}
+
+.trang {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 28px 24px 40px;
+}
+
+/* ===== Tiêu đề bài viết ===== */
+.bai-viet h1 {
+    margin: 0;
+    color: var(--cam);
+    font-size: 44px;
+    line-height: 1.1;
+}
+
+.phu-de {
+    margin: 4px 0 16px;
+    color: var(--cam);
+    font-size: 22px;
+}
+
+/* ===== Ảnh hoa nổi bên phải ===== */
+.anh-hoa {
+    float: right;
+    width: 220px;
+    margin: 4px 0 16px 28px;
+    text-align: center;
+}
+
+.anh-hoa img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.anh-hoa figcaption {
+    margin-top: 6px;
+    color: #666;
+    font-size: 14px;
+    font-style: italic;
+}
+
+/* ===== Đoạn văn ===== */
+.bai-viet p:not(.phu-de) {
+    margin: 0 0 14px;
+    font-size: 18px;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+/* Chữ cái đầu đoạn mở đầu: drop cap màu cam */
+.mo-dau::first-letter {
+    float: left;
+    margin: 6px 10px 0 0;
+    color: var(--cam);
+    font-size: 64px;
+    font-weight: bold;
+    line-height: 0.85;
+}
+
+/* ===== Khối "Hương vị miền Nam" ===== */
+.huong-vi {
+    clear: both;
+    margin-top: 28px;
+    padding: 18px 28px;
+    background: var(--nen-khoi);
+    border: 2px solid var(--xanh);
+    border-radius: 8px;
+}
+
+.huong-vi h2 {
+    margin: 0 0 10px;
+    color: var(--xanh);
+    font-size: 22px;
+    font-style: italic;
+}
+
+/* Danh sách chia 2 cột */
+.huong-vi ul {
+    columns: 2;
+    column-gap: 40px;
+    margin: 0;
+    padding-left: 24px;
+    list-style-image: url("../images/icon_list_c.gif");
+}
+
+.huong-vi li {
+    break-inside: avoid;
+    padding: 4px 0;
+    font-size: 18px;
+}
+
+/* ===== Điện thoại: ảnh xuống giữa, danh sách 1 cột ===== */
+@media (max-width: 600px) {
+    .bai-viet h1 {
+        font-size: 34px;
+    }
+
+    .anh-hoa {
+        float: none;
+        margin: 0 auto 16px;
+    }
+
+    .huong-vi {
+        padding: 16px;
+    }
+
+    .huong-vi ul {
+        columns: 1;
+    }
+}
