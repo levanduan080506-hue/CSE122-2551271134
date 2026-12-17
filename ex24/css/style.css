@@ -1,0 +1,181 @@
+/* ===== Bài 24: Bảng giá 3 gói (Pricing) ===== */
+:root {
+    --nen: #f1f4ff;
+    --the: #FFFFFF;
+    --vien: #e2e8f0;
+    --nen-nhan: #eef2ff;
+    --chu-nhan: #4338ca;
+    --gia: #1e293b;
+    --chu-phu: #64748b;
+    --chinh: #4f46e5;
+    --nen-nut: #f1f5f9;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--nen);
+    font-family: Arial, Helvetica, sans-serif;
+    color: #334155;
+}
+
+.dau-trang {
+    padding: 36px 16px 12px;
+    text-align: center;
+}
+
+.dau-trang h1 {
+    margin: 0 0 6px;
+    color: var(--gia);
+    font-size: 32px;
+}
+
+.dau-trang p {
+    margin: 0;
+    color: var(--chu-phu);
+}
+
+/* ===== Lưới 3 cột ===== */
+.luoi-goi {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+    gap: 28px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 20px 48px;
+}
+
+/* ===== Thẻ gói ===== */
+.goi {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 26px;
+    background: var(--the);
+    border: 1px solid var(--vien);
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Rê chuột: thẻ nhích lên */
+.goi:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.12);
+}
+
+/* Nhãn gói bo tròn */
+.nhan {
+    padding: 5px 16px;
+    border-radius: 999px;
+    background: var(--nen-nhan);
+    color: var(--chu-nhan);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.goi h2 {
+    margin: 12px 0 4px;
+    color: var(--gia);
+    font-size: 22px;
+}
+
+.gia {
+    margin: 0 0 14px;
+    color: var(--gia);
+}
+
+.gia .so {
+    font-size: 44px;
+    font-weight: bold;
+}
+
+.gia .don-vi {
+    color: var(--chu-phu);
+    font-size: 15px;
+}
+
+.quyen-loi {
+    list-style: none;
+    margin: 0 0 22px;
+    padding: 0;
+}
+
+.quyen-loi li {
+    padding: 8px 0;
+    font-size: 17px;
+}
+
+/* ===== Nút đăng ký ===== */
+.nut {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    border-radius: 8px;
+    background: var(--nen-nut);
+    color: var(--gia);
+    font-size: 17px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.nut:hover {
+    background: #e2e8f0;
+}
+
+.nut:focus-visible {
+    outline: 3px solid var(--chinh);
+    outline-offset: 2px;
+}
+
+/* ===== Gói nổi bật (.hot): viền màu, nâng lên, bóng đậm ===== */
+.goi.hot {
+    border: 2px solid var(--chinh);
+    transform: translateY(-14px);
+    box-shadow: 0 20px 40px rgba(79, 70, 229, 0.22);
+}
+
+.goi.hot:hover {
+    transform: translateY(-20px);
+}
+
+.goi.hot .nut {
+    background: var(--chinh);
+    color: #FFFFFF;
+}
+
+.goi.hot .nut:hover {
+    background: #4338ca;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .goi {
+        transition: none;
+    }
+}
+
+/* ===== Điện thoại / máy tính bảng: 1 cột, gói Pro lên đầu ===== */
+@media (max-width: 860px) {
+    .luoi-goi {
+        grid-template-columns: 1fr;
+        max-width: 440px;
+    }
+
+    .goi.hot {
+        order: -1;
+        transform: none;
+    }
+
+    .goi.hot:hover {
+        transform: translateY(-6px);
+    }
+}
