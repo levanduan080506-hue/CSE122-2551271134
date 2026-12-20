@@ -1,6 +1,6 @@
 # ex14 – 6 kỳ quan thiên nhiên Việt Nam
 
-![Demo](screenshots/demo.png)
+![Demo](https://raw.githubusercontent.com/levanduan080506-hue/cse122-2551271134/main/ex14/screenshots/demo.png)
 
 ## Description
 
