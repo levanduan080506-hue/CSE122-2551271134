@@ -1,0 +1,164 @@
+/* ===== Bài 14: 6 kỳ quan thiên nhiên Việt Nam ===== */
+:root {
+    --xanh-la: #2E7D32;
+    --xanh-dam: #1b5e20;
+    --vang: #FFEB3B;
+    --vien-the: #e0e0e0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #333;
+    background: #FFFFFF;
+}
+
+/* ===== Dải tiêu đề ===== */
+.dai-tieu-de {
+    background: var(--xanh-la);
+    padding: 18px 16px;
+    text-align: center;
+}
+
+.dai-tieu-de h1 {
+    margin: 0;
+    color: var(--vang);
+    font-size: 30px;
+}
+
+/* ===== Đoạn dẫn nhập ===== */
+.dan-nhap {
+    margin: 0;
+    padding: 24px 32px;
+    border-bottom: 1px solid var(--vien-the);
+    color: var(--xanh-dam);
+    font-size: 19px;
+    font-style: italic;
+}
+
+/* ===== Lưới kỳ quan: 3 cột, tự giảm theo màn hình ===== */
+.luoi-ky-quan {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 40px 32px;
+    background: #fafafa;
+}
+
+.ky-quan {
+    display: flex;
+    flex-direction: column;
+    background: #FFFFFF;
+    border: 1px solid var(--vien-the);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+/* Ảnh minh hoạ: viền xanh dưới, bo góc 6px */
+.ky-quan img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    border-bottom: 4px solid var(--xanh-la);
+    border-radius: 6px 6px 0 0;
+}
+
+.noi-dung {
+    padding: 16px 20px 20px;
+}
+
+.noi-dung h2 {
+    margin: 0 0 8px;
+    color: var(--xanh-dam);
+    font-size: 22px;
+}
+
+.noi-dung p {
+    margin: 0;
+    line-height: 1.6;
+    font-size: 17px;
+}
+
+.chan-trang {
+    padding: 14px;
+    text-align: center;
+    color: #fff;
+    background: var(--xanh-la);
+    font-size: 14px;
+}
+
+.chan-trang p {
+    margin: 0;
+}
+
+/* ===== Máy tính bảng: 2 cột, ảnh – chữ so le ===== */
+@media (max-width: 900px) {
+    .luoi-ky-quan {
+        grid-template-columns: 1fr;
+    }
+
+    .ky-quan {
+        flex-direction: row;
+        align-items: stretch;
+    }
+
+    .ky-quan img {
+        flex: none;
+        width: 45%;
+        height: auto;
+        aspect-ratio: 4 / 3;
+        border-bottom: none;
+        border-right: 4px solid var(--xanh-la);
+        border-radius: 6px 0 0 6px;
+    }
+
+    .noi-dung {
+        align-self: center;
+    }
+
+    /* Khối chẵn đảo ảnh sang phải để tạo bố cục so le */
+    .ky-quan:nth-child(even) {
+        flex-direction: row-reverse;
+    }
+
+    .ky-quan:nth-child(even) img {
+        border-right: none;
+        border-left: 4px solid var(--xanh-la);
+        border-radius: 0 6px 6px 0;
+    }
+}
+
+/* ===== Điện thoại: 1 cột, ảnh trên chữ dưới ===== */
+@media (max-width: 560px) {
+    .dan-nhap {
+        padding: 18px 16px;
+        font-size: 17px;
+    }
+
+    .luoi-ky-quan {
+        padding: 24px 16px;
+    }
+
+    .ky-quan,
+    .ky-quan:nth-child(even) {
+        flex-direction: column;
+    }
+
+    .ky-quan img,
+    .ky-quan:nth-child(even) img {
+        width: 100%;
+        aspect-ratio: 2 / 1;
+        border-left: none;
+        border-right: none;
+        border-bottom: 4px solid var(--xanh-la);
+        border-radius: 6px 6px 0 0;
+    }
+}
