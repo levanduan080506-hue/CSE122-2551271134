@@ -1,7 +1,5 @@
 # ex14 – 6 kỳ quan thiên nhiên Việt Nam
 
-![Demo](screenshots/demo.png)
-
 ## Description
 
 Trang giới thiệu 6 kỳ quan thiên nhiên Việt Nam: Vịnh Hạ Long, Hang Sơn Đoòng, Thác Bản Giốc,
